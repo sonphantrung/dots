@@ -74,7 +74,6 @@ input type:touchpad {
 
 	exec --no-startup-id musicpd
 	exec --no-startup-id mpdas
-	exec --no-startup-id clipmenud
 	exec --no-startup-id xrdb -merge ~/.config/X11/.Xresources
 	exec --no-startup-id sway-wallpaper
 
@@ -104,13 +103,14 @@ input type:touchpad {
     # Exit sway (logs you out of your Wayland session)
     bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
 
-	bindsym XF86AudioMute		exec --no-startup-id mixer vol.mute=^ && pkill -SIGRTMIN+10 i3blocks
-	bindsym XF86AudioLowerVolume	exec --no-startup-id vol d 5 && pkill -SIGRTMIN+10 i3blocks
-	bindsym Shift+XF86AudioLowerVolume 		exec --no-startup-id vol d 10 && pkill -SIGRTMIN+10 i3blocks
-	bindsym Control+XF86AudioLowerVolume	exec --no-startup-id vol d 1 && pkill -SIGRTMIN+10 i3blocks
-	bindsym XF86AudioRaiseVolume	exec --no-startup-id vol i 5 && pkill -SIGRTMIN+10 i3blocks
-	bindsym Shift+XF86AudioRaiseVolume	exec --no-startup-id vol i 10 && pkill -SIGRTMIN+10 i3blocks
-	bindsym Control+XF86AudioRaiseVolume	exec --no-startup-id vol i 1 && pkill -SIGRTMIN+10 i3blocks
+	# 75 = SIGRTMIN+10
+	bindsym XF86AudioMute		exec --no-startup-id mixer vol.mute=^ && pkill -75 i3blocks
+	bindsym XF86AudioLowerVolume	exec --no-startup-id vol d 5 && pkill -75 i3blocks
+	bindsym Shift+XF86AudioLowerVolume 		exec --no-startup-id vol d 10 && pkill -75 i3blocks
+	bindsym Control+XF86AudioLowerVolume	exec --no-startup-id vol d 1 && pkill -75 i3blocks
+	bindsym XF86AudioRaiseVolume	exec --no-startup-id vol i 5 && pkill -75 i3blocks
+	bindsym Shift+XF86AudioRaiseVolume	exec --no-startup-id vol i 10 && pkill -75 i3blocks
+	bindsym Control+XF86AudioRaiseVolume	exec --no-startup-id vol i 1 && pkill -75 i3blocks
 #
 # Moving around:
 #
@@ -255,4 +255,3 @@ bar {
     }
 }
 
-include /usr/local/etc/sway/config.d/*

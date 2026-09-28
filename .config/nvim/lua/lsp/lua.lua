@@ -1,10 +1,3 @@
--- Btw, I use Arch
-UTIL = require('lspconfig.util')
-vim.lsp.enable('lua_ls')
-
---SUMNEKO_ROOT_PATH = "/usr/share/lua-language-server"
---SUMNEKO_BINARY = "/usr/bin/lua-language-server"
-
 vim.lsp.config('luals', {
   cmd = { "lua-language-server" },
   settings = {
@@ -27,6 +20,6 @@ vim.lsp.config('luals', {
       }
     },
   },
-  on_attach = require('lsp.configure').on_attach,
+
   capabilities = require('cmp_nvim_lsp').default_capabilities(vim.lsp.protocol.make_client_capabilities())
 })

@@ -1,10 +1,8 @@
-vim.lsp.enable('ccls')
-
-vim.lsp.config('ccls',
+vim.lsp.config('clangd',
     {
-        on_attach = require("lsp.configure").on_attach,
+        cmd = { "clangd22" },
         capabilities = require("cmp_nvim_lsp").default_capabilities(vim.lsp.protocol.make_client_capabilities()),
-        root_dir = require("lspconfig.util").root_pattern(
+        root_markers =
             {
                 ".clangd",
                 ".clang-tidy",
@@ -13,8 +11,8 @@ vim.lsp.config('ccls',
                 "compile_flags.txt",
                 "configure.ac",
                 ".git"
-            }
-        ) or vim.loop.cwd(),
+            },
         single_file_support = true
     }
 )
+

@@ -1,29 +1,42 @@
 local M = {}
-local signs = { Error = " ", Warning = " ", Hint = " ", Information = " " }
+local x = vim.diagnostic.severity
+local map_set = vim.keymap.set
 
-for type, icon in pairs(signs) do
-  local hl = "LspDiagnosticsSign" .. type
-  vim.fn.sign_define(hl, { text = icon, texthl = hl, numhl = "" })
-end
+local clients = {'clangd', 'bashls', 'qmlls', 'pyright', 'lua_ls', 'gopls'}
+
+local config = {
+       signs = { text = { [x.ERROR] = "󰅙", [x.WARN] = "", [x.INFO] = "󰋼", [x.HINT] = "󰌵" } },
+       virtual_text = true,
+       underline = true,
+       update_in_insert = true,
+}
+local lsp_group = vim.api.nvim_create_augroup('UserLspConfig', { clear = true })
+
+vim.diagnostic.config(config)
+
+vim.lsp.enable(clients)
 
 -- lspconfig
-function M.on_attach(client, bufnr)
-  local function buf_set_keymap(...) vim.api.nvim_buf_set_keymap(bufnr, ...) end
-  local function buf_set_option(...) vim.api.nvim_buf_set_option(bufnr, ...) end
-
-  buf_set_keymap('n', 'gD', '<Cmd>lua vim.lsp.buf.declaration()<CR>', options)
-  buf_set_keymap('n', 'gd', '<Cmd>lua vim.lsp.buf.definition()<CR>', options)
-  buf_set_keymap('n', 'gr', '<Cmd>lua vim.lsp.buf.references()<CR>', options)
-  buf_set_keymap('n', 'gi', '<Cmd>lua vim.lsp.buf.implementation()<CR>', options)
-    vim.lsp.handlers['textDocument/publishDiagnostics'] =
-      vim.lsp.with(vim.lsp.diagnostic.on_publish_diagnostics, {
-          virtual_text = true,
-          signs = true,
-          underline = true,
-          update_in_insert = true,
-      })
+function M.on_attach(_, bufnr)
+  local opts = { buffer = bufnr, silent = true }
+  opts = { desc = "go to declaration" }
+  map_set('n', 'gD', vim.lsp.buf.declaration, opts)
+  opts = {desc = "go to definition"}
+  map_set('n', 'gd', vim.lsp.buf.definition, opts)
+  opts = {desc = "show refs"}
+  map_set('n', 'gr', vim.lsp.buf.references, opts)
+  opts = {desc = "show implementations"}
+  map_set('n', 'gi', vim.lsp.buf.implementation, opts)
+  opts = {desc = "rename symbol"}
+  map_set('n', '<leader>rn', vim.lsp.buf.rename, opts)
 end
 
-vim.o.completeopt = "menuone,noselect"
+vim.api.nvim_create_autocmd("LspAttach", {
+    callback = function(args)
+        M.on_attach(_, args.buf)
+    end
+})
+
+vim.o.completeopt = "menuone,noselect,popup"
 
 return M

@@ -6,7 +6,11 @@ return {
 	{ "tpope/vim-fugitive" },
 	{ "junegunn/vim-emoji" },
 	{ "airblade/vim-gitgutter" },
-	{ "RRethy/vim-hexokinase", build = 'make hexokinase' },
+--	{ "RRethy/vim-hexokinase", build = 'make hexokinase' },
+	{"catgoose/nvim-colorizer.lua", config = function()
+		vim.o.termguicolors = true
+		require("colorizer").setup()
+	end},
 	{ "tpope/vim-surround" },
 --	 {"iamcco/markdown-preview.nvim", build = 'cd app && yarn install'};
 	{ "kovetskiy/sxhkd-vim" },
@@ -28,6 +32,7 @@ return {
 		require('lsp.python')
 		require('lsp.go')
 		require('lsp.c')
+		require('lsp.qml')
 		require('lsp.configure')
 	end
 	},
@@ -56,7 +61,12 @@ return {
 --	end
 --	}
 	{ "nvim-lua/plenary.nvim" },
-	{"liuchengxu/vim-which-key", dependencies = "AckslD/nvim-whichkey-setup.lua"},
+--	{"liuchengxu/vim-which-key", dependencies = "AckslD/nvim-whichkey-setup.lua",
+--	config = function ()
+--		require('whichk')
+--	end
+--	},
+	{ "folke/which-key.nvim" },
 --	 "glepnir/dashboard-nvim";
  	{"nvim-lualine/lualine.nvim"},
 

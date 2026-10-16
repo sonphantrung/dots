@@ -42,3 +42,4 @@ application/x-extension-xht=userapp-Firefox-FHERV3.desktop
 x-scheme-handler/mailto=userapp-Thunderbird-U071I2.desktop
 message/rfc822=userapp-Thunderbird-U071I2.desktop
 x-scheme-handler/mid=userapp-Thunderbird-U071I2.desktop
+x-scheme-handler/discord-455712169795780630=discord-455712169795780630.desktop

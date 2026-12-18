@@ -4,6 +4,8 @@
 #
 # Read `man 5 sway` for a complete reference.
 
+seat seat0 xcursor_theme Vanilla-DMZ 18
+
 ### Variables
 #
 # Logo key. Use Mod1 for Alt.
@@ -72,15 +74,20 @@ input type:touchpad {
 # Basics:
 #
 
-	exec --no-startup-id musicpd
-	exec --no-startup-id mpdas
-	exec --no-startup-id xrdb -merge ~/.config/X11/.Xresources
-	exec --no-startup-id sway-wallpaper
+exec --no-startup-id musicpd
+exec --no-startup-id mpdas
+exec --no-startup-id pipewire
+exec --no-startup-id wireplumber
+exec --no-startup-id xrdb -merge ~/.config/X11/.Xresources
+exec --no-startup-id sway-wallpaper
 
 ### Key bindings
 #
 # Basics:
 #
+    bindsym XF86MonBrightnessUp exec backlight incr 5
+    bindsym XF86MonBrightnessDown exec backlight decr 5
+
     # Start a terminal
     bindsym $mod+Return exec $term
 
@@ -216,7 +223,7 @@ mode "resize" {
 }
 bindsym $mod+r mode "resize"
 
-font pango:Caskaydia Cove Nerd Font 10
+font pango:JetBrains Mono Nerd Font 10
 # class                 border  backgr. text    indicator child_border
 client.focused          #114b5f #2f3e46 #FCFCFC #2e9ef4   #F3E9D2
 client.focused_inactive #77867f #5f676a #FCFCFC #484e50   #5f676a
@@ -232,7 +239,7 @@ client.background       #FCFCFC
 # Read `man 5 sway-bar` for more information about this section.
 bar {
     position bottom
-	font pango:Caskaydia Cove Nerd Font 10
+	font pango:JetBrains Mono Nerd Font 10
 
     # When the status_command prints a new line to stdout, swaybar updates.
     # The default just shows the current date and time.

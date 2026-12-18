@@ -10,6 +10,10 @@ command=~/.local/bin/scs/$BLOCK_NAME
 separator=true
 separator_block_width=15
 markup=pango
+
+[battery]
+interval=10
+
 [volume]
 interval=once
 signal=10
@@ -18,3 +22,4 @@ signal=10
 command=date +"%d/%m/%y (%a) %H:%M"
 interval=30
 color=#739D99
+

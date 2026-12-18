@@ -10,27 +10,27 @@ case "$(uname)" in
 	;;
 esac
 
-if [ "$CHARGING" = "Charging" ] || [ "$CHARGING" = "0" ] || [ "$CHARGING" = "1" ]; then
-    BATICON="^C2^ ^d^"
+if [ "$CHARGING" = "Charging" ] || [ "$CHARGING" = "2" ]; then
+    BATICON="󰂄 "
 elif [ "$BATT" = "100" ]; then
-    BATICON=" "
+    BATICON="󱈏 "
 elif [ "$BATT" -gt "90" ]; then
-    BATICON=" "
+    BATICON="󰂂 "
 elif [ "$BATT" -gt "80" ]; then
-    BATICON=" "
+    BATICON="󰂁 "
 elif [ "$BATT" -gt "70" ]; then
-    BATICON=" "
+    BATICON="󰂀 "
 elif [ "$BATT" -gt "60" ]; then
-    BATICON=" "
+    BATICON="󰁿 "
 elif [ "$BATT" -gt "50" ]; then
-    BATICON=" "
+    BATICON="󰁾 "
 elif [ "$BATT" -gt "40" ]; then
-    BATICON=" "
+    BATICON="󰁽 "
 elif [ "$BATT" -gt "30" ]; then
-    BATICON=" "
+    BATICON="󰁼 "
 elif [ "$BATT" -gt "20" ]; then
-    BATICON="^C1^ ^d^"
+    BATICON="󰁻 "
 else
-    BATICON="^C1^ ^d^"
+    BATICON="󰁺 "
 fi
 echo "$BATICON$BATT%"

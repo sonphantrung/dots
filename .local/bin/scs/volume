@@ -15,11 +15,11 @@ volstat="$(mixer)"
 
 #echo "$volstat" | grep -q "Mute: yes" && printf "🔇\\n" && exit
 #echo "$volstat" | grep -q "Mute: yes" && printf "婢\\n" && exit
-echo "$volstat" | grep -q "mute" && printf "婢\\n" && exit
+echo "$volstat" | grep -q "mute" && printf "󰖁 \\n" && exit
 
 vol="$(pamixer --get-volume)"
 
-icon=""
+icon=" "
 
  if [ "$vol" -gt "70" ]; then
  	icon=""
